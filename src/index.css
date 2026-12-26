@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Syne", sans-serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Warm Creamy Editorial Canvas & Surfaces */
+  --color-cream: #F6F1E7;
+  --color-ivory: #FBF8F2;
+  --color-sand: #ECE4D5;
+  --color-studio: #EFE8DA;
+  --color-espresso: #171513;
+
+  /* Standardized High-Contrast Neutrals (WCAG AA+ on cream) */
+  --color-text-primary: #171513;
+  --color-text-secondary: #3A352F;
+  --color-text-muted: #524C44;
+
+  /* Single Accent: Burnt Terracotta */
+  --color-terracotta: #C2411A;
+  --color-signal: #C2411A;
+
+  /* Warm Stone Hairlines */
+  --color-hairline: rgba(24, 22, 19, 0.12);
+  --color-hairline-strong: rgba(24, 22, 19, 0.22);
+}
+
+:root {
+  color-scheme: light;
+  --canvas: #F6F1E7;
+  --surface: #FBF8F2;
+  --surface-sand: #ECE4D5;
+  --surface-studio: #EFE8DA;
+  --ink: #171513;
+  --text-primary: #171513;
+  --text-secondary: #3A352F;
+  --text-muted: #524C44;
+  --text-on-dark: #F6F1E7;
+  --text-on-dark-muted: #C9C0B1;
+  --accent: #C2411A;
+  --hairline: rgba(24, 22, 19, 0.12);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--canvas);
+  color: var(--text-primary);
+  margin: 0;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Global High-Contrast Keyboard Focus Ring */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid #C2411A;
+  outline-offset: 2px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Marquee animation driven cleanly on GPU */
+@keyframes weft-ticker {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.weft-ticker-track {
+  animation: weft-ticker 38s linear infinite;
+}
+
+.weft-ticker-paused {
+  animation-play-state: paused;
+}
+
+/* Subtle hero scroll hairline pulse */
+@keyframes weft-scroll-line {
+  0% {
+    transform: translate3d(0, -100%, 0);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, 110%, 0);
+    opacity: 0;
+  }
+}
+
+.weft-scroll-line {
+  animation: weft-scroll-line 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .weft-ticker-track,
+  .weft-scroll-line {
+    animation: none;
+  }
+}
+
+/* Screen-reader utility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Subtle warm scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F6F1E7;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(23, 21, 19, 0.24);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #C2411A;
+}

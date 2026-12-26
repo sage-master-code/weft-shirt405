@@ -1,0 +1,6 @@
+{
+  "name": "WĒFT® — Architectural Heavyweight Tees",
+  "description": "Architectural heavyweight T-shirts engineered at 320 GSM. Limited Drop 04 editorial storefront with boxy silhouettes, craft breakdown, fit finder, and live bag.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

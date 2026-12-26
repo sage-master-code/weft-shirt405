@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WĒFT® — Complete Brand Kit (Drop 04)</title>
+  <meta name="description" content="Standalone WĒFT® Brand Kit containing SVG logos, color palette, typography scale, W3C design tokens JSON, and CSS variables." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: light;
+      --font-display: "Syne", sans-serif;
+      --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      --canvas: #F6F1E7;
+      --surface: #FBF8F2;
+      --surface-sand: #ECE4D5;
+      --surface-studio: #EFE8DA;
+      --ink: #171513;
+      --text-primary: #171513;
+      --text-secondary: #3A352F;
+      --text-muted: #524C44;
+      --text-on-dark: #F6F1E7;
+      --text-on-dark-muted: #C9C0B1;
+      --accent: #C2411A;
+      --accent-on-dark: #F08C66;
+      --hairline: rgba(24, 22, 19, 0.12);
+      --hairline-strong: rgba(24, 22, 19, 0.22);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: var(--canvas); color: var(--ink); font-family: var(--font-sans); }
+    body { margin: 0; background: var(--canvas); color: var(--ink); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+    :where(a, button):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(246, 241, 231, 0.92); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--hairline);
+    }
+    .header-inner {
+      height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand-link { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; white-space: nowrap; }
+    .brand-link span { font-family: var(--font-display); font-weight: 800; font-size: 16px; letter-spacing: -0.04em; text-transform: uppercase; }
+    .reg { font-family: var(--font-sans); font-weight: 600; font-size: 0.45em; margin-left: 0.08em; vertical-align: super; line-height: 0; }
+    .brand-link .reg { font-size: 0.58em; }
+    nav { display: flex; align-items: center; gap: 22px; overflow-x: auto; }
+    nav a {
+      font-size: 13px; font-weight: 500; color: var(--text-muted); text-decoration: none; white-space: nowrap;
+    }
+    nav a:hover { color: var(--ink); }
+
+    .hero { padding: 56px 0 40px; border-bottom: 1px solid var(--hairline); }
+    .eyebrow {
+      font-family: var(--font-mono); font-size: 11px; font-weight: 500;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px;
+    }
+    h1 {
+      font-family: var(--font-display); font-weight: 800;
+      font-size: clamp(2rem, 4.4vw, 3.6rem); line-height: 1.02; letter-spacing: -0.03em; margin: 0;
+    }
+    .hero-meta {
+      margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .hero-desc { margin: 0; font-size: 15px; line-height: 1.6; color: var(--text-muted); max-width: 620px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      height: 40px; padding: 0 16px; border: 1px solid var(--hairline-strong);
+      background: var(--surface); color: var(--ink);
+      font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: 0.03em;
+      cursor: pointer; text-decoration: none; transition: background 0.15s, color 0.15s, border-color 0.15s;
+      white-space: nowrap;
+    }
+    .btn:hover { border-color: var(--ink); background: var(--ink); color: var(--canvas); }
+    .btn-accent { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+    .btn-accent:hover { background: var(--ink); border-color: var(--ink); color: var(--canvas); }
+    .btn-sm { height: 32px; padding: 0 11px; font-size: 11px; }
+
+    section { padding: 52px 0; border-bottom: 1px solid var(--hairline); }
+    section.sand { background: var(--surface-sand); }
+    .sec-head { margin-bottom: 28px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; }
+    h2 {
+      font-family: var(--font-display); font-weight: 800;
+      font-size: clamp(1.6rem, 3vw, 2.5rem); line-height: 1.04; letter-spacing: -0.03em; margin: 0;
+    }
+    .sec-note { font-size: 14px; color: var(--text-muted); margin: 0; }
+
+    /* Logos Grid */
+    .logo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .logo-card { border: 1px solid var(--hairline); background: var(--surface); display: flex; flex-direction: column; }
+    .logo-stage {
+      height: 180px; display: flex; align-items: center; justify-content: center;
+      padding: 24px; border-bottom: 1px solid var(--hairline);
+    }
+    .logo-stage.light { background: var(--canvas); }
+    .logo-stage.dark { background: var(--ink); }
+    .logo-meta {
+      padding: 14px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .logo-name { font-size: 14px; font-weight: 600; color: var(--ink); }
+    .logo-file { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+    .logo-btns { display: flex; gap: 8px; }
+    details.code-fold { border-top: 1px solid var(--hairline); background: var(--surface-studio); }
+    details.code-fold summary {
+      padding: 10px 16px; font-family: var(--font-mono); font-size: 11px; color: var(--text-muted);
+      cursor: pointer; user-select: none;
+    }
+    details.code-fold summary:hover { color: var(--ink); }
+    pre {
+      margin: 0; padding: 16px; overflow-x: auto;
+      font-family: var(--font-mono); font-size: 12px; line-height: 1.55;
+      background: var(--ink); color: var(--canvas);
+    }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--hairline); background: var(--surface); }
+    table { width: 100%; border-collapse: collapse; min-width: 680px; text-align: left; }
+    th, td { padding: 12px 14px; border-bottom: 1px solid var(--hairline); vertical-align: middle; font-size: 13.5px; }
+    tr:last-child td { border-bottom: 0; }
+    th {
+      font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+      letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted);
+      background: var(--surface-studio);
+    }
+    .swatch-cell { display: flex; align-items: center; gap: 10px; }
+    .swatch-box {
+      width: 32px; height: 24px; border: 1px solid rgba(23, 21, 19, 0.2); flex-shrink: 0;
+    }
+    .mono { font-family: var(--font-mono); font-size: 12px; }
+    .copy-chip {
+      font-family: var(--font-mono); font-size: 12px; background: var(--canvas);
+      border: 1px solid var(--hairline-strong); color: var(--ink);
+      padding: 4px 8px; cursor: pointer;
+    }
+    .copy-chip:hover { border-color: var(--accent); color: var(--accent); }
+    .sub-heading {
+      font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted);
+      margin: 28px 0 12px;
+    }
+
+    /* Typography specimens */
+    .type-card {
+      border: 1px solid var(--hairline); background: var(--surface);
+      padding: 20px 24px; margin-bottom: 12px;
+      display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 20px; align-items: center;
+    }
+    .type-specs {
+      font-family: var(--font-mono); font-size: 11.5px; line-height: 1.65;
+      color: var(--text-muted); border-left: 1px solid var(--hairline); padding-left: 18px;
+    }
+    .type-specs strong { color: var(--ink); }
+
+    /* Code export blocks */
+    .code-panel { border: 1px solid var(--hairline); background: var(--ink); margin-bottom: 24px; }
+    .code-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px 16px; background: #211E1B; border-bottom: 1px solid rgba(246, 241, 231, 0.14);
+      color: var(--canvas);
+    }
+    .code-title { font-family: var(--font-mono); font-size: 12px; font-weight: 500; }
+    .code-actions { display: flex; gap: 8px; }
+    .btn-dark {
+      background: transparent; border-color: rgba(246, 241, 231, 0.28); color: var(--canvas);
+    }
+    .btn-dark:hover { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+    .code-panel pre { max-height: 460px; overflow: auto; }
+
+    footer {
+      background: var(--ink); color: var(--canvas); padding: 48px 0 36px;
+    }
+    .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
+    .footer-wordmark {
+      font-family: var(--font-display); font-weight: 800; font-size: clamp(2.8rem, 8vw, 5.5rem);
+      letter-spacing: -0.045em; line-height: 0.9; margin: 28px 0 0; display: flex; align-items: center; gap: 0.28em;
+    }
+    .footer-reg { color: var(--accent); font-family: var(--font-sans); font-size: 0.28em; align-self: flex-start; margin-top: 0.25em; }
+
+    @media (max-width: 820px) {
+      .logo-grid { grid-template-columns: 1fr; }
+      .type-card { grid-template-columns: 1fr; }
+      .type-specs { border-left: 0; border-top: 1px solid var(--hairline); padding-left: 0; padding-top: 12px; }
+      nav { display: none; }
+    }
+    @media print {
+      header, .hero-actions, .logo-btns, .code-actions, details.code-fold { display: none !important; }
+      body, section, section.sand { background: #ffffff !important; }
+      .logo-card, .type-card, .table-wrap { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap header-inner">
+      <a href="#top" class="brand-link" aria-label="WĒFT Brand Kit Top">
+        <svg width="24" height="24" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="29" height="29" stroke="#171513" stroke-width="1.5"/>
+          <path d="M7 7V21.5H20.5" stroke="#171513" stroke-width="2.4" stroke-linecap="square"/>
+          <path d="M25 25V10.5H11.5" stroke="#171513" stroke-width="2.4" stroke-linecap="square"/>
+          <rect x="14.2" y="14.2" width="3.6" height="3.6" fill="#C2411A"/>
+        </svg>
+        <span>WĒFT<sup class="reg">®</sup> Brand Kit</span>
+      </a>
+      <nav aria-label="Brand kit sections">
+        <a href="#logos">Logos (.svg)</a>
+        <a href="#colors">Colors</a>
+        <a href="#typography">Typography</a>
+        <a href="#tokens">Tokens &amp; CSS</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div class="wrap">
+        <p class="eyebrow">DROP 04 // SINGLE-FILE BRAND SPECIFICATION</p>
+        <h1>WĒFT<sup class="reg">®</sup> Brand Kit</h1>
+        <div class="hero-meta">
+          <p class="hero-desc">
+            Self-contained reference extracted directly from the live WĒFT® storefront code: standalone SVG logo marks and wordmarks, WCAG AA+ warm editorial color palette, typography scale, W3C Design Tokens JSON, and <code>:root</code> CSS variables.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-accent" data-download-tokens>Download tokens.json</button>
+            <button type="button" class="btn" data-download-css>Download weft-tokens.css</button>
+            <button type="button" class="btn" onclick="window.print()">Print / Save PDF</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1. LOGOS -->
+    <section id="logos">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">01 / IDENTITY MARKS</p>
+            <h2>Standalone SVG Logos</h2>
+          </div>
+          <p class="sec-note">Exact geometry from <code>src/components/WeftLogo.tsx</code>. Install Syne &amp; DM Sans for editable wordmark text.</p>
+        </div>
+
+        <div class="logo-grid" id="logo-grid"></div>
+      </div>
+    </section>
+
+    <!-- 2. COLORS -->
+    <section id="colors" class="sand">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">02 / COLOR SYSTEM</p>
+            <h2>Exact Color Palette</h2>
+          </div>
+          <p class="sec-note">Click any hex value to copy it directly to your clipboard.</p>
+        </div>
+
+        <div class="sub-heading" style="margin-top:0">Core Editorial Tokens</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Swatch &amp; Name</th>
+                <th>Hex</th>
+                <th>RGB</th>
+                <th>Usage Role</th>
+              </tr>
+            </thead>
+            <tbody id="core-colors-body"></tbody>
+          </table>
+        </div>
+
+        <div class="sub-heading">Garment &amp; Swatch Colors (src/data/catalog.ts)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Swatch &amp; Name</th>
+                <th>Hex</th>
+                <th>RGB</th>
+                <th>Usage Role</th>
+              </tr>
+            </thead>
+            <tbody id="swatch-colors-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. TYPOGRAPHY -->
+    <section id="typography">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">03 / TYPE SYSTEM</p>
+            <h2>Typography Scale</h2>
+          </div>
+          <p class="sec-note">Google Fonts: <strong>Syne</strong> (600–800), <strong>DM Sans</strong> (400–700), <strong>JetBrains Mono</strong> (400–600).</p>
+        </div>
+
+        <div id="type-list"></div>
+      </div>
+    </section>
+
+    <!-- 4. TOKENS & CSS -->
+    <section id="tokens" class="sand">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">04 / DEVELOPER &amp; FIGMA HANDOFF</p>
+            <h2>W3C tokens.json &amp; :root CSS</h2>
+          </div>
+          <p class="sec-note">Compatible with W3C DTCG, Tokens Studio, Figma Variables, and Style Dictionary v4.</p>
+        </div>
+
+        <div class="code-panel">
+          <div class="code-bar">
+            <span class="code-title">tokens.json (W3C Design Tokens format)</span>
+            <div class="code-actions">
+              <button type="button" class="btn btn-sm btn-dark" data-copy-target="tokens-json-code">Copy JSON</button>
+              <button type="button" class="btn btn-sm btn-accent" data-download-tokens>Download tokens.json</button>
+            </div>
+          </div>
+          <pre><code id="tokens-json-code"></code></pre>
+        </div>
+
+        <div class="code-panel">
+          <div class="code-bar">
+            <span class="code-title">weft-tokens.css (:root CSS variables)</span>
+            <div class="code-actions">
+              <button type="button" class="btn btn-sm btn-dark" data-copy-target="root-css-code">Copy CSS</button>
+              <button type="button" class="btn btn-sm btn-accent" data-download-css>Download weft-tokens.css</button>
+            </div>
+          </div>
+          <pre><code id="root-css-code"></code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-inner">
+        <span class="mono" style="color: var(--text-on-dark-muted);">WĒFT® Apparel Studio · Complete Single-File Brand Kit</span>
+        <span class="mono" style="color: var(--text-on-dark-muted);">Drop 04 · 320 GSM Heavyweight</span>
+      </div>
+      <div class="footer-wordmark" aria-hidden="true">
+        <svg width="72" height="72" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="1.5" y="1.5" width="29" height="29" stroke="#F6F1E7" stroke-width="1.5"/>
+          <path d="M7 7V21.5H20.5" stroke="#F6F1E7" stroke-width="2.4" stroke-linecap="square"/>
+          <path d="M25 25V10.5H11.5" stroke="#F6F1E7" stroke-width="2.4" stroke-linecap="square"/>
+          <rect x="14.2" y="14.2" width="3.6" height="3.6" fill="#C2411A"/>
+        </svg>
+        <span>WĒFT<span class="footer-reg">®</span></span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const LOGOS = [
+        {
+          id: "mark-dark",
+          name: "Primary Logo Mark — Dark",
+          file: "weft-mark-dark.svg",
+          surface: "light",
+          svg: `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 32 32" fill="none">
+  <title>WĒFT® Monogram — Dark</title>
+  <rect x="1.5" y="1.5" width="29" height="29" stroke="#171513" stroke-width="1.5"/>
+  <path d="M7 7V21.5H20.5" stroke="#171513" stroke-width="2.4" stroke-linecap="square"/>
+  <path d="M25 25V10.5H11.5" stroke="#171513" stroke-width="2.4" stroke-linecap="square"/>
+  <rect x="14.2" y="14.2" width="3.6" height="3.6" fill="#C2411A"/>
+</svg>`
+        },
+        {
+          id: "mark-light",
+          name: "Primary Logo Mark — Light",
+          file: "weft-mark-light.svg",
+          surface: "dark",
+          svg: `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 32 32" fill="none">
+  <title>WĒFT® Monogram — Light</title>
+  <rect x="1.5" y="1.5" width="29" height="29" stroke="#F6F1E7" stroke-width="1.5"/>
+  <path d="M7 7V21.5H20.5" stroke="#F6F1E7" stroke-width="2.4" stroke-linecap="square"/>
+  <path d="M25 25V10.5H11.5" stroke="#F6F1E7" stroke-width="2.4" stroke-linecap="square"/>
+  <rect x="14.2" y="14.2" width="3.6" height="3.6" fill="#C2411A"/>
+</svg>`
+        },
+        {
+          id: "wordmark-dark",
+          name: "Full Wordmark — Dark",
+          file: "weft-wordmark-dark.svg",
+          surface: "light",
+          svg: `<svg xmlns="http://www.w3.org/2000/svg" width="212" height="48" viewBox="0 0 212 48" fill="none">
+  <title>WĒFT® Wordmark — Dark</title>
+  <g transform="translate(4 8)">
+    <rect x="1.5" y="1.5" width="29" height="29" stroke="#171513" stroke-width="1.5"/>
+    <path d="M7 7V21.5H20.5" stroke="#171513" stroke-width="2.4" stroke-linecap="square"/>
+    <path d="M25 25V10.5H11.5" stroke="#171513" stroke-width="2.4" stroke-linecap="square"/>
+    <rect x="14.2" y="14.2" width="3.6" height="3.6" fill="#C2411A"/>
+  </g>
+  <text x="50" y="34" fill="#171513" font-family="Syne, sans-serif" font-size="28" font-weight="800" letter-spacing="-1.12">WĒFT<tspan font-family="DM Sans, sans-serif" font-size="12" font-weight="600" dy="-12" dx="3" letter-spacing="0">®</tspan></text>
+</svg>`
+        },
+        {
+          id: "wordmark-light",
+          name: "Full Wordmark — Light",
+          file: "weft-wordmark-light.svg",
+          surface: "dark",
+          svg: `<svg xmlns="http://www.w3.org/2000/svg" width="212" height="48" viewBox="0 0 212 48" fill="none">
+  <title>WĒFT® Wordmark — Light</title>
+  <g transform="translate(4 8)">
+    <rect x="1.5" y="1.5" width="29" height="29" stroke="#F6F1E7" stroke-width="1.5"/>
+    <path d="M7 7V21.5H20.5" stroke="#F6F1E7" stroke-width="2.4" stroke-linecap="square"/>
+    <path d="M25 25V10.5H11.5" stroke="#F6F1E7" stroke-width="2.4" stroke-linecap="square"/>
+    <rect x="14.2" y="14.2" width="3.6" height="3.6" fill="#C2411A"/>
+  </g>
+  <text x="50" y="34" fill="#F6F1E7" font-family="Syne, sans-serif" font-size="28" font-weight="800" letter-spacing="-1.12">WĒFT<tspan fill="#C2411A" font-family="DM Sans, sans-serif" font-size="12" font-weight="600" dy="-12" dx="3" letter-spacing="0">®</tspan></text>
+</svg>`
+        }
+      ];
+
+      const CORE_COLORS = [
+        ["Warm Cream (--canvas)", "#F6F1E7", "rgb(246, 241, 231)", "Primary page canvas, scrolled header glass base, and light-on-dark footer text"],
+        ["Alabaster Ivory (--surface)", "#FBF8F2", "rgb(251, 248, 242)", "Elevated cards, drop pill, modals, inputs, and CTA button text"],
+        ["Studio Backdrop (--surface-studio)", "#EFE8DA", "rgb(239, 232, 218)", "Hero garment frame, product image frames, filter bar track"],
+        ["Warm Sand (--surface-sand)", "#ECE4D5", "rgb(236, 228, 213)", "Alternating tonal bands (Craft Anatomy, Lookbook, Fit Finder)"],
+        ["Deep Espresso (--ink)", "#171513", "rgb(23, 21, 19)", "Primary text ink, active buttons/tabs, footer background"],
+        ["Text Secondary (--text-secondary)", "#3A352F", "rgb(58, 53, 47)", "Secondary copy inside light editorial panels and bag receipt"],
+        ["Warm Umber Grey (--text-muted)", "#524C44", "rgb(82, 76, 68)", "Muted captions, nav links, metadata (>7:1 contrast on cream)"],
+        ["Burnt Terracotta (--accent)", "#C2411A", "rgb(194, 65, 26)", "Primary accent: CTAs, focus rings, monogram block, low-stock badges"],
+        ["Warm Coral (--accent-on-dark)", "#F08C66", "rgb(240, 140, 102)", "High-contrast accent links and active index on #171513 surfaces"],
+        ["On-Dark Body", "#D8D0C2", "rgb(216, 208, 194)", "Body description copy on active dark Craft card"],
+        ["On-Dark Muted (--text-on-dark-muted)", "#C9C0B1", "rgb(201, 192, 177)", "Footer headings, copyright line, and secondary metadata on #171513"],
+        ["Warm Stone Solid", "#DED7CB", "rgb(222, 215, 203)", "Solid SVG equivalent of rgba(24, 22, 19, 0.12) hairline"]
+      ];
+
+      const SWATCH_COLORS = [
+        ["Hero Obsidian", "#1A1918", "rgb(26, 25, 24)", "Hero finish toggle swatch (OBSIDIAN)"],
+        ["Hero Raw Bone", "#EDE4D3", "rgb(237, 228, 211)", "Hero finish toggle swatch (RAW BONE)"],
+        ["Hero Washed Olive", "#62654A", "rgb(98, 101, 74)", "Hero finish toggle swatch (WASHED OLIVE)"],
+        ["Catalog Obsidian", "#141416", "rgb(20, 20, 22)", "Product grid swatch (Obsidian)"],
+        ["Catalog Bone", "#EDE8DD", "rgb(237, 232, 221)", "Product grid swatch (Bone)"],
+        ["Catalog Washed Slate", "#4A4E54", "rgb(74, 78, 84)", "Product grid swatch (Washed Slate)"],
+        ["Catalog Olive", "#4C513D", "rgb(76, 81, 61)", "Product grid swatch (Olive)"]
+      ];
+
+      const TYPE_SCALE = [
+        { role: "H1 (Hero)", sample: "Heavyweight tees cut at 320 GSM", family: "Syne", weight: "800", size: "clamp(1.38rem, 3.3vw, 3.15rem)", tracking: "-0.03em", lh: "1.05", style: "font-family:var(--font-display);font-weight:800;font-size:clamp(1.5rem,3vw,2.6rem);letter-spacing:-0.03em;line-height:1.05;" },
+        { role: "H2 (Section)", sample: "Anatomy of 320 GSM", family: "Syne", weight: "800", size: "clamp(1.9rem, 3.4vw, 3.1rem)", tracking: "-0.03em", lh: "1.0", style: "font-family:var(--font-display);font-weight:800;font-size:clamp(1.6rem,2.8vw,2.3rem);letter-spacing:-0.03em;line-height:1.0;" },
+        { role: "H2 (Quick-View Modal)", sample: "Monolith 320 Tee", family: "Syne", weight: "800", size: "26px / 30px (sm+)", tracking: "-0.025em", lh: "1.08", style: "font-family:var(--font-display);font-weight:800;font-size:28px;letter-spacing:-0.025em;line-height:1.08;" },
+        { role: "H3 (Feature Card)", sample: "2.5 cm ribbed collar", family: "Syne", weight: "700", size: "22px", tracking: "-0.02em", lh: "1.15", style: "font-family:var(--font-display);font-weight:700;font-size:22px;letter-spacing:-0.02em;line-height:1.15;" },
+        { role: "H3 (Product Card Title)", sample: "Kinetic Archive Graphic", family: "DM Sans", weight: "600", size: "16px", tracking: "0em", lh: "1.35", style: "font-family:var(--font-sans);font-weight:600;font-size:16px;line-height:1.35;" },
+        { role: "Body", sample: "Custom-milled 320 GSM cotton jersey engineered to hold a structured boxy drape off the body across repeated washes.", family: "DM Sans", weight: "400", size: "15px", tracking: "0em", lh: "1.6", style: "font-family:var(--font-sans);font-weight:400;font-size:15px;line-height:1.6;" },
+        { role: "Body Small / Nav", sample: "Drop 04   Craft   Lookbook   Fit", family: "DM Sans", weight: "400 / 500", size: "14px / 13px", tracking: "0em / 0.02em", lh: "1.55 / 1.2", style: "font-family:var(--font-sans);font-weight:500;font-size:13px;letter-spacing:0.02em;color:var(--text-muted);" },
+        { role: "Mono Eyebrow", sample: "CONSTRUCTION BLUEPRINT", family: "JetBrains Mono", weight: "500", size: "11px", tracking: "0.08em", lh: "1.2", style: "font-family:var(--font-mono);font-weight:500;font-size:11px;letter-spacing:0.08em;color:var(--accent);" },
+        { role: "Mono UI / CTA", sample: "SHOP DROP 04 →  ·  BAG (0)", family: "JetBrains Mono", weight: "500", size: "12px", tracking: "0.04em–0.06em", lh: "1.2", style: "font-family:var(--font-mono);font-weight:500;font-size:12px;letter-spacing:0.05em;" },
+        { role: "Mono Price (tabular-nums)", sample: "₹1,899  ·  320 GSM", family: "JetBrains Mono", weight: "500", size: "14px", tracking: "0em", lh: "1.2", style: "font-family:var(--font-mono);font-weight:500;font-size:14px;font-variant-numeric:tabular-nums;" }
+      ];
+
+      const TOKENS_JSON = JSON.stringify({
+        "$schema": "https://tr.designtokens.org/format/",
+        "brand": {
+          "name": { "$value": "WĒFT®", "$type": "string" },
+          "tagline": { "$value": "Architectural heavyweight tees cut at 320 GSM", "$type": "string" },
+          "dropLabel": { "$value": "DROP 04 // 320 GSM HEAVYWEIGHT", "$type": "string" }
+        },
+        "color": {
+          "canvas": { "$value": "#F6F1E7", "$type": "color", "$description": "Warm Cream (rgb 246, 241, 231)" },
+          "surface": {
+            "ivory": { "$value": "#FBF8F2", "$type": "color", "$description": "Alabaster Ivory (rgb 251, 248, 242)" },
+            "studio": { "$value": "#EFE8DA", "$type": "color", "$description": "Studio Backdrop (rgb 239, 232, 218)" },
+            "sand": { "$value": "#ECE4D5", "$type": "color", "$description": "Warm Sand (rgb 236, 228, 213)" }
+          },
+          "ink": {
+            "primary": { "$value": "#171513", "$type": "color", "$description": "Deep Espresso (rgb 23, 21, 19)" },
+            "secondary": { "$value": "#3A352F", "$type": "color", "$description": "Text Secondary (rgb 58, 53, 47)" },
+            "muted": { "$value": "#524C44", "$type": "color", "$description": "Warm Umber Grey (rgb 82, 76, 68)" },
+            "onDark": { "$value": "#F6F1E7", "$type": "color" },
+            "onDarkBody": { "$value": "#D8D0C2", "$type": "color" },
+            "onDarkMuted": { "$value": "#C9C0B1", "$type": "color" }
+          },
+          "accent": {
+            "terracotta": { "$value": "#C2411A", "$type": "color", "$description": "Burnt Terracotta (rgb 194, 65, 26)" },
+            "coralOnDark": { "$value": "#F08C66", "$type": "color", "$description": "Warm Coral on dark (rgb 240, 140, 102)" }
+          },
+          "border": {
+            "hairline": { "$value": "rgba(24, 22, 19, 0.12)", "$type": "color" },
+            "hairlineStrong": { "$value": "rgba(24, 22, 19, 0.22)", "$type": "color" },
+            "warmStoneSolid": { "$value": "#DED7CB", "$type": "color" }
+          },
+          "garmentSwatch": {
+            "heroObsidian": { "$value": "#1A1918", "$type": "color" },
+            "heroRawBone": { "$value": "#EDE4D3", "$type": "color" },
+            "heroWashedOlive": { "$value": "#62654A", "$type": "color" },
+            "catalogObsidian": { "$value": "#141416", "$type": "color" },
+            "catalogBone": { "$value": "#EDE8DD", "$type": "color" },
+            "catalogWashedSlate": { "$value": "#4A4E54", "$type": "color" },
+            "catalogOlive": { "$value": "#4C513D", "$type": "color" }
+          }
+        },
+        "fontFamily": {
+          "display": { "$value": ["Syne", "sans-serif"], "$type": "fontFamily" },
+          "sans": { "$value": ["DM Sans", "-apple-system", "BlinkMacSystemFont", "sans-serif"], "$type": "fontFamily" },
+          "mono": { "$value": ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "monospace"], "$type": "fontFamily" }
+        },
+        "typography": {
+          "h1": { "$value": { "fontFamily": "{fontFamily.display}", "fontWeight": 800, "fontSize": "clamp(1.38rem, 3.3vw, 3.15rem)", "lineHeight": 1.05, "letterSpacing": "-0.03em" }, "$type": "typography" },
+          "h2": { "$value": { "fontFamily": "{fontFamily.display}", "fontWeight": 800, "fontSize": "clamp(1.9rem, 3.4vw, 3.1rem)", "lineHeight": 1.0, "letterSpacing": "-0.03em" }, "$type": "typography" },
+          "h2Modal": { "$value": { "fontFamily": "{fontFamily.display}", "fontWeight": 800, "fontSize": "clamp(1.625rem, 2.2vw, 1.875rem)", "lineHeight": 1.08, "letterSpacing": "-0.025em" }, "$type": "typography" },
+          "h3Feature": { "$value": { "fontFamily": "{fontFamily.display}", "fontWeight": 700, "fontSize": "22px", "lineHeight": 1.15, "letterSpacing": "-0.02em" }, "$type": "typography" },
+          "h3Card": { "$value": { "fontFamily": "{fontFamily.sans}", "fontWeight": 600, "fontSize": "16px", "lineHeight": 1.35, "letterSpacing": "0em" }, "$type": "typography" },
+          "body": { "$value": { "fontFamily": "{fontFamily.sans}", "fontWeight": 400, "fontSize": "15px", "lineHeight": 1.6, "letterSpacing": "0em" }, "$type": "typography" },
+          "bodySmall": { "$value": { "fontFamily": "{fontFamily.sans}", "fontWeight": 400, "fontSize": "14px", "lineHeight": 1.55, "letterSpacing": "0em" }, "$type": "typography" },
+          "nav": { "$value": { "fontFamily": "{fontFamily.sans}", "fontWeight": 500, "fontSize": "13px", "lineHeight": 1.2, "letterSpacing": "0.02em" }, "$type": "typography" },
+          "monoEyebrow": { "$value": { "fontFamily": "{fontFamily.mono}", "fontWeight": 500, "fontSize": "11px", "lineHeight": 1.2, "letterSpacing": "0.08em" }, "$type": "typography" },
+          "monoPill": { "$value": { "fontFamily": "{fontFamily.mono}", "fontWeight": 500, "fontSize": "11px", "lineHeight": 1.2, "letterSpacing": "0.06em" }, "$type": "typography" },
+          "monoUi": { "$value": { "fontFamily": "{fontFamily.mono}", "fontWeight": 500, "fontSize": "12px", "lineHeight": 1.2, "letterSpacing": "0.04em" }, "$type": "typography" },
+          "monoPrice": { "$value": { "fontFamily": "{fontFamily.mono}", "fontWeight": 500, "fontSize": "14px", "lineHeight": 1.2, "letterSpacing": "0em" }, "$type": "typography" }
+        },
+        "layout": {
+          "maxWidth": { "$value": "1440px", "$type": "dimension" },
+          "contentMaxWidth": { "$value": "1360px", "$type": "dimension" },
+          "focusOutline": { "$value": "2px solid #C2411A", "$type": "string" }
+        },
+        "motion": {
+          "editorialEase": { "$value": [0.22, 1, 0.36, 1], "$type": "cubicBezier" },
+          "tickerDuration": { "$value": "38s", "$type": "duration" },
+          "scrollLineDuration": { "$value": "2.2s", "$type": "duration" }
+        }
+      }, null, 2);
+
+      const ROOT_CSS = `:root {
+  color-scheme: light;
+
+  /* Fonts */
+  --font-display: "Syne", sans-serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Canvas & Surfaces */
+  --canvas: #F6F1E7;
+  --surface: #FBF8F2;
+  --surface-sand: #ECE4D5;
+  --surface-studio: #EFE8DA;
+
+  /* Ink & Neutrals (WCAG AA+) */
+  --ink: #171513;
+  --text-primary: #171513;
+  --text-secondary: #3A352F;
+  --text-muted: #524C44;
+  --text-on-dark: #F6F1E7;
+  --text-on-dark-muted: #C9C0B1;
+
+  /* Single Brand Accent */
+  --accent: #C2411A;
+  --accent-on-dark: #F08C66;
+
+  /* Hairlines */
+  --hairline: rgba(24, 22, 19, 0.12);
+  --hairline-strong: rgba(24, 22, 19, 0.22);
+}`;
+
+      function copyText(text, btn) {
+        const prev = btn.textContent;
+        const done = () => {
+          btn.textContent = "Copied";
+          window.setTimeout(() => { btn.textContent = prev; }, 1400);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+        } else {
+          fallbackCopy(text, done);
+        }
+      }
+
+      function fallbackCopy(text, done) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        done();
+      }
+
+      function downloadFile(content, fileName, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      // Render logos safely via data URI <img> + textContent for code view
+      const logoGrid = document.getElementById("logo-grid");
+      LOGOS.forEach((logo) => {
+        const card = document.createElement("article");
+        card.className = "logo-card";
+
+        const stage = document.createElement("div");
+        stage.className = "logo-stage " + logo.surface;
+        const img = document.createElement("img");
+        img.alt = logo.name;
+        img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(logo.svg);
+        img.style.maxWidth = "100%";
+        img.style.maxHeight = "96px";
+        stage.appendChild(img);
+
+        const meta = document.createElement("div");
+        meta.className = "logo-meta";
+        const info = document.createElement("div");
+        const title = document.createElement("div");
+        title.className = "logo-name";
+        title.textContent = logo.name;
+        const file = document.createElement("div");
+        file.className = "logo-file";
+        file.textContent = logo.file;
+        info.appendChild(title);
+        info.appendChild(file);
+
+        const btns = document.createElement("div");
+        btns.className = "logo-btns";
+        const copyBtn = document.createElement("button");
+        copyBtn.type = "button";
+        copyBtn.className = "btn btn-sm";
+        copyBtn.textContent = "Copy SVG";
+        copyBtn.addEventListener("click", () => copyText(logo.svg, copyBtn));
+        const dlBtn = document.createElement("button");
+        dlBtn.type = "button";
+        dlBtn.className = "btn btn-sm btn-accent";
+        dlBtn.textContent = "Download .svg";
+        dlBtn.addEventListener("click", () => downloadFile(logo.svg, logo.file, "image/svg+xml;charset=utf-8"));
+        btns.appendChild(copyBtn);
+        btns.appendChild(dlBtn);
+
+        meta.appendChild(info);
+        meta.appendChild(btns);
+
+        const details = document.createElement("details");
+        details.className = "code-fold";
+        const summary = document.createElement("summary");
+        summary.textContent = "View raw SVG markup";
+        const pre = document.createElement("pre");
+        const code = document.createElement("code");
+        code.textContent = logo.svg;
+        pre.appendChild(code);
+        details.appendChild(summary);
+        details.appendChild(pre);
+
+        card.appendChild(stage);
+        card.appendChild(meta);
+        card.appendChild(details);
+        logoGrid.appendChild(card);
+      });
+
+      function renderColorRows(rows, targetId) {
+        const tbody = document.getElementById(targetId);
+        rows.forEach(([name, hex, rgb, role]) => {
+          const tr = document.createElement("tr");
+
+          const tdName = document.createElement("td");
+          const cell = document.createElement("div");
+          cell.className = "swatch-cell";
+          const box = document.createElement("span");
+          box.className = "swatch-box";
+          box.style.backgroundColor = hex;
+          const label = document.createElement("strong");
+          label.textContent = name;
+          cell.appendChild(box);
+          cell.appendChild(label);
+          tdName.appendChild(cell);
+
+          const tdHex = document.createElement("td");
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "copy-chip";
+          btn.textContent = hex;
+          btn.addEventListener("click", () => copyText(hex, btn));
+          tdHex.appendChild(btn);
+
+          const tdRgb = document.createElement("td");
+          tdRgb.className = "mono";
+          tdRgb.textContent = rgb;
+
+          const tdRole = document.createElement("td");
+          tdRole.textContent = role;
+
+          tr.appendChild(tdName);
+          tr.appendChild(tdHex);
+          tr.appendChild(tdRgb);
+          tr.appendChild(tdRole);
+          tbody.appendChild(tr);
+        });
+      }
+      renderColorRows(CORE_COLORS, "core-colors-body");
+      renderColorRows(SWATCH_COLORS, "swatch-colors-body");
+
+      // Render typography cards
+      const typeList = document.getElementById("type-list");
+      TYPE_SCALE.forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "type-card";
+        const sample = document.createElement("div");
+        sample.setAttribute("style", item.style);
+        sample.textContent = item.sample;
+
+        const specs = document.createElement("div");
+        specs.className = "type-specs";
+        specs.textContent = "";
+        [
+          ["Role", item.role],
+          ["Family", item.family],
+          ["Weight", item.weight],
+          ["Size", item.size],
+          ["Tracking", item.tracking],
+          ["Line-height", item.lh]
+        ].forEach(([k, v], i) => {
+          if (i > 0) specs.appendChild(document.createElement("br"));
+          const s = document.createElement("strong");
+          s.textContent = k + ": ";
+          specs.appendChild(s);
+          specs.appendChild(document.createTextNode(v));
+        });
+
+        card.appendChild(sample);
+        card.appendChild(specs);
+        typeList.appendChild(card);
+      });
+
+      // Populate tokens & CSS blocks
+      document.getElementById("tokens-json-code").textContent = TOKENS_JSON;
+      document.getElementById("root-css-code").textContent = ROOT_CSS;
+
+      document.querySelectorAll("[data-copy-target]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-copy-target");
+          const el = document.getElementById(id);
+          if (el) copyText(el.textContent || "", btn);
+        });
+      });
+      document.querySelectorAll("[data-download-tokens]").forEach((btn) => {
+        btn.addEventListener("click", () => downloadFile(TOKENS_JSON, "tokens.json", "application/json;charset=utf-8"));
+      });
+      document.querySelectorAll("[data-download-css]").forEach((btn) => {
+        btn.addEventListener("click", () => downloadFile(ROOT_CSS, "weft-tokens.css", "text/css;charset=utf-8"));
+      });
+    })();
+  </script>
+</body>
+</html>
